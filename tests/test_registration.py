@@ -20,7 +20,7 @@ def connection():
     yield conn
     conn.close()
 
-    
+
 def test_create_db(setup_database, connection):
     """Тест создания базы данных и таблицы пользователей."""
     cursor = connection.cursor()
@@ -35,6 +35,15 @@ def test_add_new_user(setup_database, connection):
     cursor.execute("SELECT * FROM users WHERE username='testuser';")
     user = cursor.fetchone()
     assert user, "Пользователь должен быть добавлен в базу данных."
+
+# Возможные варианты тестов:
+"""
+Тест добавления пользователя с существующим логином.
+Тест успешной аутентификации пользователя.
+Тест аутентификации несуществующего пользователя.
+Тест аутентификации пользователя с неправильным паролем.
+Тест отображения списка пользователей.
+"""
 
 def test_add_existing_user(setup_database, connection):
     """Тест добавления пользователя с существующим логином (проверка обработки IntegrityError)."""
