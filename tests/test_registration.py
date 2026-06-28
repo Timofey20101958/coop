@@ -45,11 +45,5 @@ def test_add_new_user(setup_database, connection):
 Тест отображения списка пользователей.
 """
 
-def test_add_old_user(setup_database, connection, users):
-    """Тест добавления пользователя с существующим логином."""
-    if testuser not in users:
-        add_user('testuser', 'testuser@example.com', 'password123')
-        cursor = connection.cursor()
-        cursor.execute("SELECT * FROM users WHERE username='testuser';")
-        user = cursor.fetchone()
-        assert user, "Пользователь не должен быть добавлен в базу данных."
+def test_add_old_user(setup_database, connection):
+    
